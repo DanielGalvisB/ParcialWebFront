@@ -1,0 +1,54 @@
+<div class="container">
+  <h2>Gestión de Bibliotecas</h2>
+
+  <div class="card my-4">
+    <div class="card-header">Registrar Nueva Biblioteca</div>
+    <div class="card-body">
+      <form (ngSubmit)="guardarBiblioteca()">
+        <div class="mb-3">
+          <label>Nombre:</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevaBiblioteca.nombre" name="nombre" required>
+        </div>
+        <div class="mb-3">
+          <label>Dirección:</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevaBiblioteca.direccion" name="direccion" required>
+        </div>
+        <div class="mb-3">
+          <label>Teléfono:</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevaBiblioteca.telefono" name="telefono" required>
+        </div>
+        <div class="mb-3">
+          <label>Responsable:</label>
+          <input type="text" class="form-control" [(ngModel)]="nuevaBiblioteca.responsable" name="responsable" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar Biblioteca</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Bibliotecas Registradas</div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Dirección</th>
+            <th>Teléfono</th>
+            <th>Responsable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let biblio of bibliotecas">
+            <td>{{ biblio.id }}</td>
+            <td>{{ biblio.nombre }}</td>
+            <td>{{ biblio.direccion }}</td>
+            <td>{{ biblio.telefono }}</td>
+            <td>{{ biblio.responsable }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
